@@ -44,10 +44,22 @@ Gateway: 10.0.5.2 \
 DNS: 10.0.5.5 
 2. Set the hostname to mgmt01-rose, and then join to the rose.local domain. Use the local AD admin credentials to login, username: administrator.
 3. After reboot, login as the AD administrator.
-4. Now we need to install Remote Server Administration Tools (RSAT) on the management server. To do this go to "Add Roles and Features" wizard and select the management server. Check the following options: 
+4. Now we need to install Remote Server Administration Tools (RSAT) on the management server. To do this go to "Add Roles and Features" wizard and select the management server. Check the following options in the "Features" tab: 
 ![image](https://github.com/user-attachments/assets/6c3002ae-740e-411d-9b98-9fffe30abf69)
 5. Once the install finishes, we need to add the AD server to Server Manager. Go to Manage> Add Servers, then click "Find Now". ad01-rose should show up in the resutls, select it and then add it to the selected field.
 6. Once ad01 is added, it will likely give an authentication error. To rectify this we need to give the management server the login credentials for the ad01 server. To do this go to All Servers, then right click on ad01 and select "Manage As ...". Enter the credentials for the local AD admin account. Refresh and the server should now be available. 
 
 **Adding Domain Users and DNS Records**
+- Now we need to add named privileged and unprivileged AD accounts and DNS records for the device on the network.
+- First we will create our AD accounts
+1. Go to the AD DS tab in server manager, right click on the AD server and select "Active Directory Users and Computers". Once you're in the manager open up the AD and navigate to the Users folder, then right click and select New> User. 
+2. Assign the appropriate name and logon name for the user. For me that would be rose.local and rose.local-adm respectively.
+3. To elevate the admin account to administrator privileges right click on the user you just created, click on "Properties" and then "Member Of". Click "Add..." and type in "Domain Admins" in the text box. 
+- Now to set up DNS
+1. Go to the DNS tab in server manager, right click on the AD server and select "DNS Manager". Right click on "Reverse Lookup Zones" and select "New Zone". Continue with default values and enter the network ID: 10.0.5. Continue with defaults and close the installer. 
+2. Now, open up the forward lookup zones folder under your domain folder. Right click and select "New Host (A or AAAA)...". Enter the appropriate hostname and IP address and make sure to click "Create associated pointer (PTR) record".
 
+**wks01 Final Config**
+- Now that we have AD set up, we can join our workstation to the domain.
+1. Change the DNS server address to that of the AD server (10.0.5.5).
+2. Join the rose.local domain and use your newly created named admin AD user to authorize the action.
