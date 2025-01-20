@@ -1,0 +1,4 @@
+**pfSense Configuration**
+- This is pretty straightforward, just make sure to double check the MAC addresses of the NICs in vSphere and in pfSense to make sure you're routing the WAN and LAN interfaces to the correct place. 
+1. Select "1" from the menu to assign the WAN and LAN interfaces. Select no for VLAN setup, then enter the interfaces for WAN and LAN respectively. 
+2. Select "2" from the menu to assign WAN and LAN IP addresses. Select the appropriate interface and assign the appropriate options. In this case for the WAN interface use your assigned IP address and upstream gateway address. Disable IPv6 networking and disable web console communication over HTTP.
