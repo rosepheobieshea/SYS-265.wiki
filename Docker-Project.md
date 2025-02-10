@@ -99,14 +99,14 @@ services:
 ```
 Now that our config file is in order, you should be able to start the containers with: ```docker compose up```.
 
-**qBittorrent Configuration**
+**qBittorrent Configuration** \
 Now we will configure the qBittorrent client and set up the application to use a VPN for communication. This will keep our traffic private and prevent our ISP from sending us DMCA notices. Because every VPN provider does this differently I won’t provide specific instructions on how to obtain a Wireguard configuration file. Once you have obtained a configuration file you can follow these instructions. 
 1. Name your configuration file ```wg0.conf``` and place it in: ```/opt/docker/qBittorrent/config/wireguard/```. Reload the containers by running ```docker compose down```, then ```docker compose up```.
 2. Login to qBittorrent's web ui from wks01 with the address ```docker01-rose:8080```. The default login username is "admin", and the password is "adminadmin". Make sure to change these once you login.
 3. Go to Settings>Downloads and change the default save path to ```/data```. Scroll down and click save. 
 ![image](https://github.com/user-attachments/assets/ddcf2e60-4d1d-42fc-9720-f47117591fa5)
 
-**Configure Sonarr**
+**Configure Sonarr** \
 Now we will configure Sonarr to talk to our torrenting client and the file system. 
 1. Enter docker01-rose:8989 to load up Sonarr’s web console. Select Forms under the Authentication Method section and set a username and password.
 2. Go to Settings>Download Clients and click the plus icon. Scroll down and select qBittorrent. 
@@ -127,7 +127,7 @@ sudo chmod -R 777 /mnt/plex
 **Configuring Radarr** \
 Configuring Radarr is exactly the same process as configuring Sonarr, so follow the same procedure. To access Radarr’s management console enter docker01-rose:7878 in the browser.
 
-**Configuring Jackett**
+**Configuring Jackett** \
 To access Jackett's configuration page, enter docker01-rose:9117 into the web browser.
 1. Scroll down and set an admin password. 
 2. Scroll to the top of the page and click "Add Indexer". For our testing purposes we’ll be using 1337x, but you can add any and as many indexers as you want. Once you have selected an indexer, press the green plus button on the far right to add the indexer.
@@ -140,7 +140,7 @@ In Jacakett, click the Copy Torznab Feed next to the indexer of your choice. Pas
 ![image](https://github.com/user-attachments/assets/757dbe4d-9ab5-4756-b312-9efcb150cc5b)
 5. Repeat this process for adding indexers to Sonarr 
 
-**Configuring Overseerr**
+**Configuring Overseerr** \
 To access Jackett's configuration page, enter docker01-rose:5055 into the web browser.
 1. First, sign in with your Plex account.
 2. Once you login you’ll be taken to the Plex Settings page. Click the refresh button to scan for available servers. Make sure to select an address with the [local] tag. 
